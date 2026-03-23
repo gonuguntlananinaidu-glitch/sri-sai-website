@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Team – Sri Sai Water Supply</title>
+    <meta name="description"
+        content="Meet the dedicated team behind Sri Sai Water Supply. Professionals committed to delivering pure water to your door." />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <style>
+        /* ── Team Page Extra Styles ── */
+        .team-hero {
+            background: linear-gradient(135deg, #023e8a 0%, #0077b6 50%, #00b4d8 100%);
+            padding: 120px 0 80px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .team-hero h1 {
+            color: white;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            margin-bottom: 16px;
+        }
+
+        .team-hero p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* ── 4-Column Team Grid ── */
+        .team-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        /* ── Redesigned Team Card ── */
+        .team-card-v2 {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0, 119, 182, 0.10);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .team-card-v2:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0, 119, 182, 0.18);
+        }
+
+        /* Avatar area */
+        .tc-avatar {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tc-emoji {
+            font-size: 5rem;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+        }
+
+        .tc-avatar::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* Experience badge */
+        .tc-exp-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #023e8a;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Body */
+        .tc-body {
+            padding: 28px 24px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tc-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0a2540;
+            margin-bottom: 4px;
+        }
+
+        .tc-role {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #0077b6;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .tc-desc {
+            font-size: 0.9rem;
+            color: #4a5568;
+            line-height: 1.65;
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
+        /* Experience tags */
+        .tc-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .tc-tag {
+            background: #e8f4fd;
+            color: #0077b6;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        /* Contact info */
+        .tc-contact {
+            border-top: 1px solid #e8f0fe;
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .tc-contact-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #334155;
+        }
+
+        .tc-contact-row .icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .icon-phone {
+            background: #e8f8e8;
+        }
+
+        .icon-email {
+            background: #fef3e2;
+        }
+
+        .tc-contact-row a {
+            color: #0077b6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .tc-contact-row a:hover {
+            text-decoration: underline;
+        }
+
+        /* Values section */
+        .team-values {
+            background: #f0f8ff;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .value-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0, 119, 182, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .value-icon {
+            font-size: 2.2rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .value-card h4 {
+            font-size: 1rem;
+            color: #0a2540;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .value-card p {
+            font-size: 0.88rem;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .team-grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">💧</div>
+                <div class="logo-text">
+                    <span class="logo-name">Sri Sai</span>
+                    <span class="logo-tagline">Pure Water. Pure Life.</span>
+                </div>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="packages.html">Packages</a>
+                <a href="events.html">Events</a>
+                <a href="team.html" class="active">Our Team</a>
+                <a href="contact.html">Contact</a>
+                <a href="packages.html" class="nav-cta">Order Now</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="team-hero">
+        <div class="container" style="position:relative;">
+            <div class="section-header" style="margin-bottom:0;">
+                <div class="badge"
+                    style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.3);">👥 Our
+                    People</div>
+                <h1>Meet Our Team</h1>
+                <p>Behind every fresh can of water is a passionate team dedicated to purity, reliability, and excellent
+                    service. Meet the people who make it happen.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Leadership</div>
+                <h2>The People Behind Sri Sai</h2>
+                <p>A small, close-knit team committed to delivering the best water supply experience in the city.</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="team-grid-4">
+
+                <!-- Member 1 – Founder & CEO -->
+                <div class="team-card-v2 reveal">
+                    <div class="tc-avatar" style="background: linear-gradient(135deg, #023e8a, #0077b6);">
+                        <div class="tc-emoji">👨‍💼</div>
+                        <div class="tc-exp-badge">25+ Yrs Exp</div>
+                    </div>
+                    <div class="tc-body">
+                        <div class="tc-name">Challa Lakshmi Narayana</div>
+                        <div class="tc-role">Founder &amp; CEO</div>
+                        <p class="tc-desc">Founded Sri Sai Water Supply in 2010 with a mission to make clean,
+                            affordable water accessible to every home and office in Ananthapuram.</p>
+                        <div class="tc-tags">
+                            <span class="tc-tag">💧 Water Distribution</span>
+                            <span class="tc-tag">📦 Supply Chain</span>
+                            <span class="tc-tag">🏭 Plant Management</span>
+                        </div>
+                        <div class="tc-contact">
+                            <div class="tc-contact-row">
+                                <span class="icon icon-phone">📞</span>
+                                <a href="tel:+916300907288">+91 63009 07288</a>
+                            </div>
+                            <div class="tc-contact-row">
+                                <span class="icon icon-email">✉️</span>
+                                <a href="mailto:narayana@srisaiwater.com">narayana@srisaiwater.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 2 – Operations Manager -->
+                <div class="team-card-v2 reveal">
+                    <div class="tc-avatar" style="background: linear-gradient(135deg, #0077b6, #00b4d8);">
+                        <div class="tc-emoji">👨‍🔧</div>
+                        <div class="tc-exp-badge">12+ Yrs Exp</div>
+                    </div>
+                    <div class="tc-body">
+                        <div class="tc-name">Revanth Sai</div>
+                        <div class="tc-role">Operations Manager</div>
+                        <p class="tc-desc">Oversees all deliveries, scheduling, and logistics. Ensures every customer
+                            gets their water on time with 12+ years experience in water supply operations.</p>
+                        <div class="tc-tags">
+                            <span class="tc-tag">🚚 Logistics</span>
+                            <span class="tc-tag">🗓️ Route Planning</span>
+                            <span class="tc-tag">💧 Water Safety</span>
+                        </div>
+                        <div class="tc-contact">
+                            <div class="tc-contact-row">
+                                <span class="icon icon-phone">📞</span>
+                                <a href="tel:+916300907288">+91 63009 07288</a>
+                            </div>
+                            <div class="tc-contact-row">
+                                <span class="icon icon-email">✉️</span>
+                                <a href="mailto:naninaidusrisai@gmail.com">naninaidusrisai@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 3 – Service Head -->
+                <div class="team-card-v2 reveal">
+                    <div class="tc-avatar" style="background: linear-gradient(135deg, #0096c7, #48cae4);">
+                        <div class="tc-emoji">🛠️</div>
+                        <div class="tc-exp-badge">8+ Yrs Exp</div>
+                    </div>
+                    <div class="tc-body">
+                        <div class="tc-name">Manohar Naidu</div>
+                        <div class="tc-role">Service Head</div>
+                        <p class="tc-desc">Leads all field service operations with 8+ years in the water supply
+                            industry. Manages can maintenance, equipment servicing, and on-ground delivery teams
+                            across the city.</p>
+                        <div class="tc-tags">
+                            <span class="tc-tag">⚙️ Field Service</span>
+                            <span class="tc-tag">🚰 Equipment Maintenance</span>
+                            <span class="tc-tag">💧 Water Operations</span>
+                        </div>
+                        <div class="tc-contact">
+                            <div class="tc-contact-row">
+                                <span class="icon icon-phone">📞</span>
+                                <a href="tel:+916300907288">+91 63009 07288</a>
+                            </div>
+                            <div class="tc-contact-row">
+                                <span class="icon icon-email">✉️</span>
+                                <a href="mailto:naninaidusrisai@gmail.com">naninaidusrisai@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 4 – Customer Relations -->
+                <div class="team-card-v2 reveal">
+                    <div class="tc-avatar" style="background: linear-gradient(135deg, #023e8a, #0096c7);">
+                        <div class="tc-emoji">👨‍💻</div>
+                        <div class="tc-exp-badge">5+ Yrs Exp</div>
+                    </div>
+                    <div class="tc-body">
+                        <div class="tc-name">Nani N Gonuguntla</div>
+                        <div class="tc-role">Customer Relations</div>
+                        <p class="tc-desc">Handles subscriptions, complaints, and customer happiness with 5+ years in
+                            the water supply industry. Available 6 days a week to resolve every query quickly.</p>
+                        <div class="tc-tags">
+                            <span class="tc-tag">📞 Support</span>
+                            <span class="tc-tag">📦 Subscriptions</span>
+                            <span class="tc-tag">🤝 Client Care</span>
+                        </div>
+                        <div class="tc-contact">
+                            <div class="tc-contact-row">
+                                <span class="icon icon-phone">📞</span>
+                                <a href="tel:+916300907288">+91 63009 07288</a>
+                            </div>
+                            <div class="tc-contact-row">
+                                <span class="icon icon-email">✉️</span>
+                                <a href="mailto:naninaidusrisai@gmail.com">naninaidusrisai@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM VALUES -->
+    <section class="section team-values">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Our Values</div>
+                <h2>What Drives Us Every Day</h2>
+                <p>These core values guide everything we do at Sri Sai.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="values-grid">
+                <div class="value-card reveal">
+                    <span class="value-icon">💧</span>
+                    <h4>Purity First</h4>
+                    <p>We never compromise on water quality. Every can is tested before dispatch.</p>
+                </div>
+                <div class="value-card reveal">
+                    <span class="value-icon">🤝</span>
+                    <h4>Customer Trust</h4>
+                    <p>We treat every customer like a family member and earn trust one delivery at a time.</p>
+                </div>
+                <div class="value-card reveal">
+                    <span class="value-icon">⏱️</span>
+                    <h4>Punctuality</h4>
+                    <p>Time is precious. We are committed to delivering on schedule, always.</p>
+                </div>
+                <div class="value-card reveal">
+                    <span class="value-icon">♻️</span>
+                    <h4>Sustainability</h4>
+                    <p>We use reusable cans and eco-friendly practices to reduce our environmental footprint.</p>
+                </div>
+                <div class="value-card reveal">
+                    <span class="value-icon">📈</span>
+                    <h4>Continuous Growth</h4>
+                    <p>We train our team regularly to improve service quality and adopt better technologies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JOIN US -->
+    <section class="section">
+        <div class="container">
+            <div style="background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: var(--radius-xl); padding: 60px; text-align:center; position:relative; overflow:hidden;"
+                class="reveal">
+                <div
+                    style="position:absolute;inset:0;background:url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.06\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');">
+                </div>
+                <div style="position:relative;">
+                    <div style="font-size:3rem;margin-bottom:16px;">🌟</div>
+                    <h2 style="color:white;margin-bottom:14px;">Want to Join Our Team?</h2>
+                    <p style="color:rgba(255,255,255,0.85);font-size:1.05rem;max-width:500px;margin:0 auto 32px;">We're
+                        always looking for motivated, customer-focused people to join our growing family.</p>
+                    <button class="btn btn-white btn-lg"
+                        onclick="openEmail('Job Application – Sri Sai Water Supply')">📧 Send Your
+                        Resume</button>
+                    <button class="btn btn-outline btn-lg"
+                        style="color:white;border-color:rgba(255,255,255,0.6);margin-left:14px;"
+                        onclick="openWhatsApp('Hello! I am interested in joining the Sri Sai Water Supply team.')">📱
+                        WhatsApp
+                        Us</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Ready to Experience Pure Water? 💧</h2>
+            <p>Join 1,500+ satisfied families and offices. Subscribe today!</p>
+            <div class="cta-buttons">
+                <a href="packages.html" class="btn btn-white btn-lg">View Packages</a>
+                <button class="btn btn-whatsapp btn-lg"
+                    onclick="openWhatsApp('Hello Sri Sai! I want to start a water subscription.')">📱 WhatsApp
+                    Order</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo">
+                        <div class="logo-icon">💧</div>
+                        <div class="logo-text"><span class="logo-name">Sri Sai</span><span class="logo-tagline">Pure
+                                Water. Pure Life.</span></div>
+                    </a>
+                    <p>Delivering fresh, hygienic 20-liter drinking water cans to homes, offices, and events across the
+                        city since 2011.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">📘</a><a href="#" title="Instagram">📷</a><a href="#"
+                            title="Twitter">🐦</a><a href="#" title="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">→ Home</a></li>
+                        <li><a href="packages.html">→ Monthly Packages</a></li>
+                        <li><a href="events.html">→ Events &amp; Bulk</a></li>
+                        <li><a href="team.html">→ Our Team</a></li>
+                        <li><a href="contact.html">→ Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="packages.html">→ Normal Water Supply</a></li>
+                        <li><a href="packages.html">→ Cold Water Supply</a></li>
+                        <li><a href="events.html">→ Wedding Supply</a></li>
+                        <li><a href="events.html">→ Corporate Events</a></li>
+                        <li><a href="events.html">→ Outdoor Programs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-contact">
+                        <li><span class="ficon">📞</span> +91 6300907288</li>
+                        <li><span class="ficon">✉️</span> srisaiwater@gmail.com</li>
+                        <li><span class="ficon">📍</span> Venugopal Nagar, Near RTC BusStand, Ananthapuram - 515001</li>
+                        <li><span class="ficon">🕐</span> Mon–Sat: 8am – 8pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Sri Sai Water Supply. All rights reserved.</p>
+                <p>Made with 💧 for clean water access.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

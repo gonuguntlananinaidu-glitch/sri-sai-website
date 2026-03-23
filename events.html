@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Events & Bulk Supply – Sri Sai Water Supply</title>
+    <meta name="description"
+        content="Sri Sai provides bulk water supply for weddings, corporate events, parties, and functions. Get a custom quote today." />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">💧</div>
+                <div class="logo-text">
+                    <span class="logo-name">Sri Sai</span>
+                    <span class="logo-tagline">Pure Water. Pure Life.</span>
+                </div>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="packages.html">Packages</a>
+                <a href="events.html" class="active">Events</a>
+                <a href="team.html">Our Team</a>
+                <a href="contact.html">Contact</a>
+                <a href="packages.html" class="nav-cta">Order Now</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="events-hero">
+        <div class="container" style="position:relative;">
+            <div class="section-header" style="margin-bottom:0;">
+                <div class="badge"
+                    style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.3);">🎉 Bulk
+                    & Event Supply</div>
+                <h1>Water Supply for Every Event</h1>
+                <p>From intimate family functions to grand weddings — we deliver hundreds of water cans to make your
+                    event seamless and well-hydrated.</p>
+                <div style="margin-top:24px;">
+                    <button class="btn btn-white btn-lg"
+                        onclick="document.getElementById('bulk-form').scrollIntoView({behavior:'smooth'})">📋 Request
+                        Quote</button>
+                    <button class="btn btn-whatsapp btn-lg" style="margin-left:14px;" onclick="bulkOrderWhatsApp()">📱
+                        WhatsApp Us</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS STRIP -->
+    <div style="background: var(--primary); padding: 28px 0;">
+        <div class="container">
+            <div
+                style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:20px; text-align:center;">
+                <div>
+                    <div style="font-family:var(--font-heading);font-size:2rem;font-weight:800;color:white;"
+                        data-count="500" data-suffix="+">0+</div>
+                    <div style="color:rgba(255,255,255,0.75);font-size:0.85rem;">Events Served</div>
+                </div>
+                <div>
+                    <div style="font-family:var(--font-heading);font-size:2rem;font-weight:800;color:white;"
+                        data-count="20000" data-suffix="+">0+</div>
+                    <div style="color:rgba(255,255,255,0.75);font-size:0.85rem;">Bulk Cans Delivered</div>
+                </div>
+                <div>
+                    <div style="font-family:var(--font-heading);font-size:2rem;font-weight:800;color:white;"
+                        data-count="24" data-suffix="hr">0hr</div>
+                    <div style="color:rgba(255,255,255,0.75);font-size:0.85rem;">Delivery Turnaround</div>
+                </div>
+                <div>
+                    <div style="font-family:var(--font-heading);font-size:2rem;font-weight:800;color:white;"
+                        data-count="100" data-suffix="%">0%</div>
+                    <div style="color:rgba(255,255,255,0.75);font-size:0.85rem;">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EVENT TYPES -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Events We Serve</div>
+                <h2>We Supply Water for All Occasions</h2>
+                <p>No event is too big or too small. We've handled everything from small house parties to grand wedding
+                    receptions.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="events-grid">
+                <div class="event-card reveal">
+                    <div class="event-image">💒</div>
+                    <div class="event-body">
+                        <span class="event-tag">Wedding</span>
+                        <h4>Marriages & Receptions</h4>
+                        <p>Supply water cans for all stages of the wedding — from mehendi to reception. We ensure
+                            nothing runs dry on your big day.</p>
+                    </div>
+                </div>
+                <div class="event-card reveal">
+                    <div class="event-image">🎊</div>
+                    <div class="event-body">
+                        <span class="event-tag">Celebration</span>
+                        <h4>Parties & Celebrations</h4>
+                        <p>Birthday parties, anniversaries, housewarming — we deliver in time so your guests are always
+                            hydrated and happy.</p>
+                    </div>
+                </div>
+                <div class="event-card reveal">
+                    <div class="event-image">🏛️</div>
+                    <div class="event-body">
+                        <span class="event-tag">Function</span>
+                        <h4>Cultural Functions</h4>
+                        <p>Religious ceremonies, cultural programs, and community gatherings. We provide bulk supply
+                            with respectful and prompt service.</p>
+                    </div>
+                </div>
+                <div class="event-card reveal">
+                    <div class="event-image">💼</div>
+                    <div class="event-body">
+                        <span class="event-tag">Corporate</span>
+                        <h4>Corporate Events</h4>
+                        <p>Conferences, seminars, product launches, team offsites. Corporate-grade service with
+                            invoicing and bulk pricing available.</p>
+                    </div>
+                </div>
+                <div class="event-card reveal">
+                    <div class="event-image">🎓</div>
+                    <div class="event-body">
+                        <span class="event-tag">Educational</span>
+                        <h4>School & College Events</h4>
+                        <p>Sports days, annual functions, and exams. We supply safe, certified water for students and
+                            staff in large quantities.</p>
+                    </div>
+                </div>
+                <div class="event-card reveal">
+                    <div class="event-image">⛺</div>
+                    <div class="event-body">
+                        <span class="event-tag">Outdoor</span>
+                        <h4>Outdoor Programs</h4>
+                        <p>Camps, marathons, fairs, and outdoor expos. We deliver wherever you are, even at remote event
+                            venues.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING GUIDE -->
+    <section class="section bg-gray">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Bulk Pricing</div>
+                <h2>Transparent Bulk Pricing</h2>
+                <p>The more you order, the more you save. All prices include free delivery within city limits.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;">
+                <div class="reveal"
+                    style="background:white;border-radius:var(--radius-lg);padding:32px 24px;text-align:center;border:2px solid var(--gray-200);transition:var(--transition);"
+                    onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow-lg)'"
+                    onmouseout="this.style.borderColor='var(--gray-200)';this.style.transform='none';this.style.boxShadow='none'">
+                    <div style="font-size:2.5rem;margin-bottom:14px;">📦</div>
+                    <h4 style="margin-bottom:8px;">10–30 Cans</h4>
+                    <div style="font-family:var(--font-heading);font-size:1.8rem;font-weight:800;color:var(--primary);">
+                        ₹30<span style="font-size:1rem;font-weight:400;color:var(--gray-500)">/can</span></div>
+                    <p style="font-size:0.82rem;margin-top:8px;">Normal water, same-day delivery available</p>
+                </div>
+                <div class="reveal"
+                    style="background:white;border-radius:var(--radius-lg);padding:32px 24px;text-align:center;border:2px solid var(--primary);transform:scale(1.03);box-shadow:var(--shadow-lg);">
+                    <div style="font-size:2.5rem;margin-bottom:14px;">🚚</div>
+                    <div
+                        style="display:inline-block;background:linear-gradient(135deg,var(--primary),var(--accent));color:white;font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:50px;margin-bottom:10px;">
+                        Best Value</div>
+                    <h4 style="margin-bottom:8px;">31–100 Cans</h4>
+                    <div style="font-family:var(--font-heading);font-size:1.8rem;font-weight:800;color:var(--primary);">
+                        ₹27<span style="font-size:1rem;font-weight:400;color:var(--gray-500)">/can</span></div>
+                    <p style="font-size:0.82rem;margin-top:8px;">10% discount, dedicated delivery slot</p>
+                </div>
+                <div class="reveal"
+                    style="background:white;border-radius:var(--radius-lg);padding:32px 24px;text-align:center;border:2px solid var(--gray-200);transition:var(--transition);"
+                    onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow-lg)'"
+                    onmouseout="this.style.borderColor='var(--gray-200)';this.style.transform='none';this.style.boxShadow='none'">
+                    <div style="font-size:2.5rem;margin-bottom:14px;">🏗️</div>
+                    <h4 style="margin-bottom:8px;">101–250 Cans</h4>
+                    <div style="font-family:var(--font-heading);font-size:1.8rem;font-weight:800;color:var(--primary);">
+                        ₹24<span style="font-size:1rem;font-weight:400;color:var(--gray-500)">/can</span></div>
+                    <p style="font-size:0.82rem;margin-top:8px;">20% discount, priority event handling</p>
+                </div>
+                <div class="reveal"
+                    style="background:white;border-radius:var(--radius-lg);padding:32px 24px;text-align:center;border:2px solid var(--gray-200);transition:var(--transition);"
+                    onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow-lg)'"
+                    onmouseout="this.style.borderColor='var(--gray-200)';this.style.transform='none';this.style.boxShadow='none'">
+                    <div style="font-size:2.5rem;margin-bottom:14px;">🎯</div>
+                    <h4 style="margin-bottom:8px;">250+ Cans</h4>
+                    <div style="font-family:var(--font-heading);font-size:1.8rem;font-weight:800;color:var(--primary);">
+                        Custom</div>
+                    <p style="font-size:0.82rem;margin-top:8px;">Negotiated pricing. Call us for a quote.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BULK ORDER FORM -->
+    <section class="section bulk-form-section" id="bulk-form">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Get a Quote</div>
+                <h2>Request a Bulk Order Quote</h2>
+                <p>Fill in your event details and we'll send you a custom quote within 2 hours.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="bulk-form-card reveal">
+                <div class="form-sidebar">
+                    <h3>Why Choose Us?</h3>
+                    <p>We've been the preferred water supply partner for 500+ events across the city.</p>
+                    <ul class="sidebar-info">
+                        <li><span class="sicon">✅</span> Same-day delivery available</li>
+                        <li><span class="sicon">🏆</span> BIS certified water quality</li>
+                        <li><span class="sicon">🚚</span> Large fleet — 100+ cans/trip</li>
+                        <li><span class="sicon">💰</span> Bulk discounts up to 25%</li>
+                        <li><span class="sicon">📞</span> Dedicated event coordinator</li>
+                        <li><span class="sicon">♻️</span> Empty can pickup after event</li>
+                        <li><span class="sicon">🧾</span> GST invoice provided</li>
+                    </ul>
+                    <div style="margin-top:28px;">
+                        <button class="btn btn-white btn-sm"
+                            onclick="openWhatsApp('Hello! I need bulk water supply for an event.')">📱 Quick
+                            WhatsApp</button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <h3 style="margin-bottom:8px;">Bulk Order Form</h3>
+                    <p style="font-size:0.88rem;margin-bottom:28px;">We'll contact you within 2 hours with pricing and
+                        availability.</p>
+                    <form id="bulkForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Your Name *</label>
+                                <input type="text" name="name" placeholder="Full name" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required />
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" name="email" placeholder="your@email.com" />
+                            </div>
+                            <div class="form-group">
+                                <label>Event Type *</label>
+                                <select name="event_type" required>
+                                    <option value="">Select event type</option>
+                                    <option>Wedding / Reception</option>
+                                    <option>Birthday Party</option>
+                                    <option>Cultural Function</option>
+                                    <option>Corporate Event</option>
+                                    <option>School / College Event</option>
+                                    <option>Outdoor Program</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Event Date *</label>
+                                <input type="date" name="event_date" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Number of Cans Required *</label>
+                                <select name="cans" required>
+                                    <option value="">Select quantity</option>
+                                    <option>10–30 cans</option>
+                                    <option>31–100 cans</option>
+                                    <option>101–250 cans</option>
+                                    <option>250+ cans (custom)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Water Type</label>
+                                <select name="water_type">
+                                    <option>Normal Water</option>
+                                    <option>Cold Water</option>
+                                    <option>Mix (Normal + Cold)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Approximate Guests</label>
+                                <input type="number" name="guests" placeholder="e.g. 200" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Event Venue / Address *</label>
+                            <input type="text" name="venue" placeholder="Full venue address with area and pincode"
+                                required />
+                        </div>
+                        <div class="form-group">
+                            <label>Additional Requirements</label>
+                            <textarea name="message" rows="3"
+                                placeholder="Any special requests, delivery timing preferences, etc."></textarea>
+                        </div>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                            <button type="submit" class="btn btn-primary"
+                                style="flex:1;justify-content:center;min-width:180px;">📋 Get Quote</button>
+                            <button type="button" class="btn btn-whatsapp"
+                                style="flex:1;justify-content:center;min-width:180px;" onclick="bulkOrderWhatsApp()">📱
+                                WhatsApp Quote</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW WE HANDLE EVENTS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Our Process</div>
+                <h2>How We Handle Your Event</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="process-steps">
+                <div class="process-step reveal">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">📋</div>
+                    <h4>Submit Request</h4>
+                    <p>Fill our bulk order form or WhatsApp your event details including date, venue, and quantity.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">📞</div>
+                    <h4>Quote & Confirm</h4>
+                    <p>Our coordinator calls within 2 hours with a custom quote and confirms availability for your event
+                        date.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">💰</div>
+                    <h4>Pay & Book</h4>
+                    <p>Pay a small advance via UPI to confirm your booking. Balance paid on delivery.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">🚚</div>
+                    <h4>Delivery & Pickup</h4>
+                    <p>Cans delivered 1-2 hours before your event. Empty cans collected after the event at no extra
+                        charge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Planning an Event? Let's Talk! 🎉</h2>
+            <p>Call us directly or drop a message on WhatsApp. We'll take care of the rest.</p>
+            <div class="cta-buttons">
+                <a href="tel:+919876543210" class="btn btn-white btn-lg">📞 Call Now</a>
+                <button class="btn btn-whatsapp btn-lg" onclick="bulkOrderWhatsApp()">📱 WhatsApp</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo">
+                        <div class="logo-icon">💧</div>
+                        <div class="logo-text"><span class="logo-name">Sri Sai</span><span class="logo-tagline">Pure
+                                Water. Pure Life.</span></div>
+                    </a>
+                    <p>Delivering fresh, hygienic 20-liter drinking water cans to homes, offices, and events across the
+                        city since 2011.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">📘</a><a href="#" title="Instagram">📷</a><a href="#"
+                            title="Twitter">🐦</a><a href="#" title="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">→ Home</a></li>
+                        <li><a href="packages.html">→ Monthly Packages</a></li>
+                        <li><a href="events.html">→ Events & Bulk</a></li>
+                        <li><a href="team.html">→ Our Team</a></li>
+                        <li><a href="contact.html">→ Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Event Types</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">→ Weddings</a></li>
+                        <li><a href="#">→ Birthday Parties</a></li>
+                        <li><a href="#">→ Cultural Functions</a></li>
+                        <li><a href="#">→ Corporate Events</a></li>
+                        <li><a href="#">→ Outdoor Programs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-contact">
+                        <li><span class="ficon">📞</span> +91 6300907288</li>
+                        <li><span class="ficon">✉️</span> srisaiwater@gmail.com</li>
+                        <li><span class="ficon">📍</span> Venugopal Nagar, Near RTC BusStand, Ananthapuram - 515001</li>
+                        <li><span class="ficon">🕐</span> Mon–Sat: 8am – 8pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Sri Sai Water Supply. All rights reserved.</p>
+                <p>Made with 💧 for clean water access.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const bulkForm = document.getElementById('bulkForm');
+            if (bulkForm) {
+                bulkForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    showToast('🎉', 'Quote Request Sent!', 'Our team will contact you within 2 hours with a custom quote.');
+                    e.target.reset();
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

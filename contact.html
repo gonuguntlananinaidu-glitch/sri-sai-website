@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact & Support – Sri Sai Water Supply</title>
+    <meta name="description"
+        content="Contact Sri Sai Water Supply. Send us a message, call, email, or WhatsApp us for orders and support." />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <style>
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--accent-light), #bde0fe);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 28px;
+            border: 2px dashed var(--primary-light);
+        }
+
+        .map-placeholder .map-icon {
+            font-size: 3.5rem;
+        }
+
+        .support-channels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 48px;
+        }
+
+        .support-channel {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 28px 20px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .support-channel:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .support-channel .sc-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .support-channel h4 {
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .support-channel p {
+            font-size: 0.82rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">💧</div>
+                <div class="logo-text">
+                    <span class="logo-name">Sri Sai</span>
+                    <span class="logo-tagline">Pure Water. Pure Life.</span>
+                </div>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="packages.html">Packages</a>
+                <a href="events.html">Events</a>
+                <a href="team.html">Our Team</a>
+                <a href="contact.html" class="active">Contact</a>
+                <a href="packages.html" class="nav-cta">Order Now</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="contact-hero">
+        <div class="container" style="position:relative;">
+            <div class="section-header" style="margin-bottom:0;">
+                <div class="badge"
+                    style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.3);">📞 Get
+                    in Touch</div>
+                <h1>Contact & Support</h1>
+                <p>Have a question, need a quote, or want to place an order? We're here to help — reach us by phone,
+                    email, or WhatsApp.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-grid">
+
+                <!-- INFO CARD -->
+                <div class="contact-info-card reveal">
+                    <h3>Get in Touch</h3>
+                    <p>Reach us through any channel you prefer. We typically respond within minutes during business
+                        hours.</p>
+
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-text">
+                            <div class="label">Phone</div>
+                            <div class="value">+91 6300907288</div>
+                            <div class="sub">Mon–Sun, 6am–9pm</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <div class="info-text">
+                            <div class="label">Email</div>
+                            <div class="value">srisaiwater@gmail.com</div>
+                            <div class="sub">Reply within 24 hours</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📱</div>
+                        <div class="info-text">
+                            <div class="label">WhatsApp</div>
+                            <div class="value">+91 6300907288</div>
+                            <div class="sub">Quickest response method</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-text">
+                            <div class="label">Address</div>
+                            <div class="value">Venugopal Nagar</div>
+                            <div class="sub">near RTC BusStand, Ananthapuram – 515001</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🕐</div>
+                        <div class="info-text">
+                            <div class="label">Business Hours</div>
+                            <div class="value">Monday – Sunday</div>
+                            <div class="sub">6:00 AM – 9:00 PM</div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <a href="tel:+919876543210" class="btn btn-outline btn-sm">📞 Call Now</a>
+                        <button class="btn btn-whatsapp btn-sm" onclick="openWhatsApp()">📱 WhatsApp</button>
+                        <button class="btn btn-outline btn-sm" onclick="openEmail()">✉️ Email</button>
+                    </div>
+
+                    <div class="map-placeholder">
+                        <div class="map-icon">🗺️</div>
+                        <div>📍 Venugopal Nagar,Ananthapuram.</div>
+                        <div style="font-size:0.8rem;color:var(--gray-500);">Replace with Google Maps embed</div>
+                    </div>
+                </div>
+
+                <!-- CONTACT FORM -->
+                <div class="contact-form-card reveal">
+                    <h3>Send Us a Message</h3>
+                    <p>Fill in the form below and we'll get back to you within 24 hours.</p>
+                    <form id="contactForm">
+                        <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" name="name" placeholder="Your full name" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" name="email" placeholder="your@email.com" />
+                        </div>
+                        <div class="form-group">
+                            <label>Subject *</label>
+                            <select name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option>New Subscription Inquiry</option>
+                                <option>Bulk / Event Order</option>
+                                <option>Existing Order Support</option>
+                                <option>Cancel Subscription</option>
+                                <option>Billing & Payment</option>
+                                <option>Water Quality Concern</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message *</label>
+                            <textarea name="message" rows="5" placeholder="Tell us how we can help you..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send
+                            Message 📩</button>
+                        <button type="button" class="btn btn-whatsapp"
+                            style="width:100%;justify-content:center;margin-top:12px;" onclick="openWhatsApp()">Chat on
+                            WhatsApp 📱</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SUPPORT CHANNELS -->
+            <div class="section-header reveal" style="margin-top:80px;">
+                <div class="badge">Support</div>
+                <h2>Other Ways to Reach Us</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="support-channels">
+                <div class="support-channel reveal" onclick="callPhone()">
+                    <div class="sc-icon">📞</div>
+                    <h4>Phone Call</h4>
+                    <p>Fastest for urgent orders and complaints. Available 6am–10pm Mon–Sun.</p>
+                </div>
+                <div class="support-channel reveal" onclick="openWhatsApp()">
+                    <div class="sc-icon">💬</div>
+                    <h4>WhatsApp</h4>
+                    <p>Drop us a message anytime. We reply quickly, even outside business hours.</p>
+                </div>
+                <div class="support-channel reveal" onclick="openEmail('Sri Sai Support Query')">
+                    <div class="sc-icon">✉️</div>
+                    <h4>Email Support</h4>
+                    <p>For detailed queries, billing issues, and formal complaints. Reply within 24hrs.</p>
+                </div>
+                <div class="support-channel reveal">
+                    <div class="sc-icon">📍</div>
+                    <h4>Walk In</h4>
+                    <p>Visit our office at Venugopal Nagar, Ananthapuram. Mon–Sun, 6am–9pm.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ QUICK -->
+    <section class="section bg-gray">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Common Questions</div>
+                <h2>Quick Answers</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+                <div class="reveal"
+                    style="background:white;border-radius:var(--radius-lg);padding:24px;border:1px solid var(--gray-200);">
+                    <div style="font-size:1.5rem;margin-bottom:10px;">🚚</div>
+                    <h4 style="margin-bottom:8px;font-size:0.95rem;">How fast is delivery?</h4>
+                    <p style="font-size:0.85rem;">Regular subscribers get scheduled delivery. Emergency orders delivered
+                        within 4–6 hours in city limits.</p>
+                </div>
+                <div class="reveal"
+                    style="background:white;border-radius:var(--radius-lg);padding:24px;border:1px solid var(--gray-200);">
+                    <div style="font-size:1.5rem;margin-bottom:10px;">💰</div>
+                    <h4 style="margin-bottom:8px;font-size:0.95rem;">How do I pay?</h4>
+                    <p style="font-size:0.85rem;">GPay, PhonePe, Paytm, bank transfer, or cash. Monthly billing at the
+                        start of each month.</p>
+                </div>
+                <div class="reveal"
+                    style="background:white;border-radius:var(--radius-lg);padding:24px;border:1px solid var(--gray-200);">
+                    <div style="font-size:1.5rem;margin-bottom:10px;">🔄</div>
+                    <h4 style="margin-bottom:8px;font-size:0.95rem;">Can I pause delivery?</h4>
+                    <p style="font-size:0.85rem;">Yes! You can pause your subscription for up to 30 days — perfect for
+                        travel or vacations.</p>
+                </div>
+                <div class="reveal"
+                    style="background:white;border-radius:var(--radius-lg);padding:24px;border:1px solid var(--gray-200);">
+                    <div style="font-size:1.5rem;margin-bottom:10px;">🆘</div>
+                    <h4 style="margin-bottom:8px;font-size:0.95rem;">Emergency water supply?</h4>
+                    <p style="font-size:0.85rem;">Call us directly for same-day emergency water supply. We'll do our
+                        best to deliver ASAP.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Ready to Order? We're Just One Call Away 📞</h2>
+            <p>Start your subscription today or place a one-time order in minutes.</p>
+            <div class="cta-buttons">
+                <a href="packages.html" class="btn btn-white btn-lg">💧 View Packages</a>
+                <button class="btn btn-whatsapp btn-lg"
+                    onclick="openWhatsApp('Hello! I want to place a water order.')">📱 WhatsApp Order</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo">
+                        <div class="logo-icon">💧</div>
+                        <div class="logo-text"><span class="logo-name">Sri Sai</span><span class="logo-tagline">Pure
+                                Water. Pure Life.</span></div>
+                    </a>
+                    <p>Delivering fresh, hygienic 20-liter drinking water cans to homes, offices, and events across the
+                        city since 2011.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">📘</a><a href="#" title="Instagram">📷</a><a href="#"
+                            title="Twitter">🐦</a><a href="#" title="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">→ Home</a></li>
+                        <li><a href="packages.html">→ Monthly Packages</a></li>
+                        <li><a href="events.html">→ Events & Bulk</a></li>
+                        <li><a href="team.html">→ Our Team</a></li>
+                        <li><a href="contact.html">→ Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="packages.html">→ Normal Water Supply</a></li>
+                        <li><a href="packages.html">→ Cold Water Supply</a></li>
+                        <li><a href="events.html">→ Wedding Supply</a></li>
+                        <li><a href="events.html">→ Corporate Events</a></li>
+                        <li><a href="events.html">→ Outdoor Programs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-contact">
+                        <li><span class="ficon">📞</span> +91 6300907288</li>
+                        <li><span class="ficon">✉️</span> srisaiwater@gmail.com</li>
+                        <li><span class="ficon">📍</span> Venugopal Nagar, Near RTC BusStand, Ananthapuram - 515001</li>
+                        <li><span class="ficon">🕐</span> Mon–Sun: 9am – 9pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Sri Sai Water Supply. All rights reserved.</p>
+                <p>Made with 💧 for clean water access.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    showToast('✅', 'Message Sent!', "We'll get back to you within 24 hours.");
+                    e.target.reset();
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Sai – Pure Water. Pure Life.</title>
+  <meta name="description"
+    content="Sri Sai delivers fresh 20-liter drinking water cans to your home and office. Monthly subscriptions and bulk event supply available." />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    /* HOME-SPECIFIC EXTRAS */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #caf0f8 0%, #90e0ef 40%, #0096c7 100%);
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+      top: -50%;
+      left: -50%;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .about-badge .num {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .about-badge .label {
+      font-size: 0.78rem;
+      color: var(--gray-500);
+    }
+
+    .about-text .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent-light), #e0f7ff);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .about-text h2 {
+      margin-bottom: 16px;
+    }
+
+    .about-text>p {
+      margin-bottom: 28px;
+    }
+
+    .about-checklist {
+      margin-bottom: 36px;
+    }
+
+    .about-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.92rem;
+      color: var(--gray-700);
+      font-weight: 500;
+    }
+
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 48px 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: var(--shadow-xl);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .modal-header .icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-header h3 {
+      margin-bottom: 6px;
+    }
+
+    .modal-plan-details {
+      background: var(--gray-50);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .modal-plan-details .detail {
+      flex: 1;
+      text-align: center;
+    }
+
+    .modal-plan-details .detail .val {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .modal-plan-details .detail .key {
+      font-size: 0.78rem;
+      color: var(--gray-500);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      background: var(--gray-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--gray-200);
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        aspect-ratio: 3/2;
+      }
+
+      .about-badge {
+        bottom: -10px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =============================== NAVBAR =============================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">💧</div>
+        <div class="logo-text">
+          <span class="logo-name">Sri Sai</span>
+          <span class="logo-tagline">Pure Water. Pure Life.</span>
+        </div>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="packages.html">Packages</a>
+        <a href="events.html">Events</a>
+        <a href="team.html">Our Team</a>
+        <a href="contact.html">Contact</a>
+        <a href="packages.html" class="nav-cta">Order Now</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =============================== HERO =============================== -->
+  <section class="hero">
+    <div class="hero-bubbles">
+      <div class="bubble"></div>
+      <div class="bubble"></div>
+      <div class="bubble"></div>
+      <div class="bubble"></div>
+      <div class="bubble"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="badge">💧 Trusted Water Delivery</div>
+          <h1>Pure <span>20L Water</span> Delivered to Your Door</h1>
+          <p>Fresh, clean, and hygienic drinking water cans delivered on a monthly subscription or on-demand for homes,
+            offices, and events across the city.</p>
+          <div class="hero-buttons">
+            <a href="packages.html" class="btn btn-white btn-lg">💧 View Packages</a>
+            <a href="contact.html" class="btn btn-outline btn-lg" style="color:#fff;border-color:rgba(255,255,255,0.6);"
+              onmouseover="this.style.color='#0077b6'" onmouseout="this.style.color='#fff'">📞 Contact Us</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="num" data-count="1500" data-suffix="+">0+</div>
+              <div class="label">Happy Customers</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num" data-count="50000" data-suffix="+">0+</div>
+              <div class="label">Cans Delivered</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num" data-count="15" data-suffix="">0</div>
+              <div class="label">Years of Service</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="water-can-visual">
+            <div class="can-glow"></div>
+            <div class="can-body">
+              <svg class="can-svg" viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Can Cap -->
+                <rect x="70" y="10" width="60" height="20" rx="6" fill="#e0f7ff" opacity="0.9" />
+                <rect x="80" y="4" width="40" height="12" rx="4" fill="#90e0ef" />
+                <!-- Can Body -->
+                <rect x="30" y="30" width="140" height="260" rx="20" fill="url(#canGrad)" />
+                <!-- Water Level -->
+                <clipPath id="waterClip">
+                  <rect x="30" y="30" width="140" height="260" rx="20" />
+                </clipPath>
+                <rect class="water-level" x="30" y="130" width="140" height="160" fill="url(#waterGrad)"
+                  clip-path="url(#waterClip)" opacity="0.85" />
+                <!-- Label -->
+                <rect x="50" y="80" width="100" height="80" rx="10" fill="rgba(255,255,255,0.2)" />
+                <text x="100" y="110" text-anchor="middle" fill="white" font-size="11" font-weight="bold"
+                  font-family="Inter,sans-serif">Sri Sai</text>
+                <text x="100" y="128" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="8"
+                  font-family="Inter,sans-serif">PURE DRINKING WATER</text>
+                <text x="100" y="148" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9" font-weight="bold"
+                  font-family="Inter,sans-serif">20 LITRES</text>
+                <!-- Handle -->
+                <path d="M150 60 Q180 60 180 80 Q180 100 150 100" stroke="#90e0ef" stroke-width="8" fill="none"
+                  stroke-linecap="round" />
+                <!-- Shine -->
+                <rect x="45" y="45" width="18" height="120" rx="9" fill="rgba(255,255,255,0.15)" />
+                <!-- Gradients -->
+                <defs>
+                  <linearGradient id="canGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#0096c7" />
+                    <stop offset="50%" stop-color="#00b4d8" />
+                    <stop offset="100%" stop-color="#0077b6" />
+                  </linearGradient>
+                  <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#90e0ef" />
+                    <stop offset="100%" stop-color="#023e8a" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="floating-badges">
+              <div class="float-badge"><span class="icon">✅</span> BIS Certified</div>
+              <div class="float-badge"><span class="icon">❄️</span> Cold Water</div>
+              <div class="float-badge"><span class="icon">🚚</span> Free Delivery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-waves">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="white" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- =============================== WHY CHOOSE US =============================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="badge">Why Sri Sai</div>
+        <h2>Why Thousands Trust Us</h2>
+        <p>We deliver more than just water — we deliver health, freshness, and convenience right to your doorstep.</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">💧</div>
+          <h4>100% Pure Water</h4>
+          <p>Our water undergoes 12-stage purification using advanced RO + UV + Mineral filtration process.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🚚</div>
+          <h4>On-Time Delivery</h4>
+          <p>Scheduled deliveries every week so you never run out. Morning delivery by 9 AM guaranteed.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">💰</div>
+          <h4>Affordable Plans</h4>
+          <p>Flexible monthly subscription plans for homes, offices and bulk orders starting at just ₹250/month.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🌡️</div>
+          <h4>Normal & Cold Water</h4>
+          <p>Choose between regular mineral water or chilled cold water cans to suit your preference.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📞</div>
+          <h4>24/7 Support</h4>
+          <p>Call, WhatsApp, or email us anytime. Our team responds within minutes to your queries.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🎉</div>
+          <h4>Event Supply</h4>
+          <p>Bulk water supply for marriages, parties, functions and corporate events. Call for custom quotes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================== ABOUT =============================== -->
+  <section class="section bg-gray">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-image">💧</div>
+          <div class="about-badge">
+            <div class="num">12</div>
+            <div class="label">Purification<br>Stages</div>
+          </div>
+        </div>
+        <div class="about-text reveal">
+          <div class="badge">About Us</div>
+          <h2>Delivering Pure Water Since 2011</h2>
+          <p>Sri Sai is a trusted local water supply company committed to providing the cleanest, safest 20-liter
+            drinking water cans to homes, offices, and large events across the city. We combine modern purification
+            technology with reliable doorstep service.</p>
+          <ul class="about-checklist">
+            <li><span class="check-icon">✓</span> BIS certified water quality</li>
+            <li><span class="check-icon">✓</span> Sanitized and sealed cans</li>
+            <li><span class="check-icon">✓</span> Trained and uniformed delivery staff</li>
+            <li><span class="check-icon">✓</span> Flexible subscription plans</li>
+            <li><span class="check-icon">✓</span> Bulk delivery for events</li>
+            <li><span class="check-icon">✓</span> Easy cancellation anytime</li>
+          </ul>
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <a href="packages.html" class="btn btn-primary">Explore Plans</a>
+            <a href="contact.html" class="btn btn-outline">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================== HOW IT WORKS =============================== -->
+  <section class="section process-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="badge">How It Works</div>
+        <h2>Get Started in 4 Easy Steps</h2>
+        <p>Subscribing to Sri Sai is simple, fast, and hassle-free.</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <div class="step-number">1</div>
+          <div class="step-icon">📋</div>
+          <h4>Choose Your Plan</h4>
+          <p>Pick from our Normal or Cold Water plans — 10, 20, or 30 cans per month.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-number">2</div>
+          <div class="step-icon">📞</div>
+          <h4>Place Your Order</h4>
+          <p>Submit the order form, WhatsApp us, or call directly to confirm your subscription.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-number">3</div>
+          <div class="step-icon">✅</div>
+          <h4>Confirm & Pay</h4>
+          <p>Our team calls to verify your address and schedule. Pay monthly via UPI or cash.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-number">4</div>
+          <div class="step-icon">🚚</div>
+          <h4>Doorstep Delivery</h4>
+          <p>Fresh water cans delivered right to your home or office on your preferred schedule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================== SERVICE HIGHLIGHTS =============================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="badge">Our Services</div>
+        <h2>Everything You Need, Delivered</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:28px;">
+        <div class="reveal"
+          style="background: linear-gradient(135deg, #023e8a, #0077b6); border-radius: var(--radius-xl); padding: 40px 32px; color: white; text-align:center;">
+          <div style="font-size:3.5rem; margin-bottom:16px;">🏠</div>
+          <h3 style="color:white; margin-bottom:10px;">Home Delivery</h3>
+          <p style="color:rgba(255,255,255,0.8); margin-bottom:24px;">Monthly subscriptions for families. Fresh water
+            delivered on a set schedule every week.</p>
+          <a href="packages.html" class="btn btn-white btn-sm">View Plans</a>
+        </div>
+        <div class="reveal"
+          style="background: linear-gradient(135deg, #0077b6, #00b4d8); border-radius: var(--radius-xl); padding: 40px 32px; color: white; text-align:center;">
+          <div style="font-size:3.5rem; margin-bottom:16px;">🏢</div>
+          <h3 style="color:white; margin-bottom:10px;">Office Supply</h3>
+          <p style="color:rgba(255,255,255,0.8); margin-bottom:24px;">Bulk corporate plans for offices. Keep your team
+            hydrated with fresh cold water all day.</p>
+          <a href="packages.html" class="btn btn-white btn-sm">View Plans</a>
+        </div>
+        <div class="reveal"
+          style="background: linear-gradient(135deg, #0096c7, #48cae4); border-radius: var(--radius-xl); padding: 40px 32px; color: white; text-align:center;">
+          <div style="font-size:3.5rem; margin-bottom:16px;">🎊</div>
+          <h3 style="color:white; margin-bottom:10px;">Event Supply</h3>
+          <p style="color:rgba(255,255,255,0.8); margin-bottom:24px;">Bulk water for weddings, parties, and functions.
+            Quick turnaround for any event size.</p>
+          <a href="events.html" class="btn btn-white btn-sm">Get Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================== TESTIMONIALS =============================== -->
+  <section class="section testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="badge">Testimonials</div>
+        <h2>What Our Customers Say</h2>
+        <p>Thousands of happy customers trust Sri Sai for their daily water needs.</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="text">"Excellent service! The water quality is amazing and delivery is always on time. Been using
+            Sri Sai for 2 years now and never had an issue."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">R</div>
+            <div>
+              <div class="author-name">Rahul Sharma</div>
+              <div class="author-title">Residential Customer, Koramangala</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="text">"We use Sri Sai for our office of 50 people. The bulk plan is very cost-effective and the cold
+            water option is perfect for our team."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">P</div>
+            <div>
+              <div class="author-name">Priya Menon</div>
+              <div class="author-title">Office Manager, Tech Park</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="text">"Ordered bulk water for my daughter's wedding. They delivered 200 cans on time! Excellent
+            coordination and very professional staff."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div>
+              <div class="author-name">Suresh Kumar</div>
+              <div class="author-title">Event Customer, Indiranagar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================== CTA BANNER =============================== -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Start Your Subscription Today 💧</h2>
+      <p>Join 1,500+ happy customers. Order in minutes via WhatsApp or our website.</p>
+      <div class="cta-buttons">
+        <a href="packages.html" class="btn btn-white btn-lg">View Packages</a>
+        <button class="btn btn-whatsapp btn-lg"
+          onclick="openWhatsApp('Hello Sri Sai! I want to start a water subscription. Please share your plans.')">
+          📱 WhatsApp Order
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================== FOOTER =============================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:0;">
+            <div class="logo-icon">💧</div>
+            <div class="logo-text">
+              <span class="logo-name">Sri Sai</span>
+              <span class="logo-tagline">Pure Water. Pure Life.</span>
+            </div>
+          </a>
+          <p>Delivering fresh, hygienic 20-liter drinking water cans to homes, offices, and events across the city since
+            2011.</p>
+          <div class="footer-social">
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="YouTube">▶️</a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">→ Home</a></li>
+            <li><a href="packages.html">→ Monthly Packages</a></li>
+            <li><a href="events.html">→ Events & Bulk</a></li>
+            <li><a href="team.html">→ Our Team</a></li>
+            <li><a href="contact.html">→ Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h5>Services</h5>
+          <ul class="footer-links">
+            <li><a href="packages.html">→ Normal Water Supply</a></li>
+            <li><a href="packages.html">→ Cold Water Supply</a></li>
+            <li><a href="events.html">→ Wedding Supply</a></li>
+            <li><a href="events.html">→ Corporate Events</a></li>
+            <li><a href="events.html">→ Party & Functions</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h5>Contact Info</h5>
+          <ul class="footer-contact">
+            <li><span class="ficon">📞</span> +91 6300907288</li>
+            <li><span class="ficon">✉️</span> srisaiwater@gmail.com</li>
+            <li><span class="ficon">📍</span> Venugopal Nagar, Near RTC BusStand, Ananthapuram - 515001</li>
+            <li><span class="ficon">🕐</span> Mon–Sun: 9am – 9pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Sri Sai Water Supply. All rights reserved.</p>
+        <p>Made with 💧 for clean water access.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ORDER MODAL -->
+  <div class="modal-overlay" id="orderModal" onclick="if(event.target===this)closeOrderModal()">
+    <div class="modal-box" style="position:relative;">
+      <button class="modal-close" onclick="closeOrderModal()">✕</button>
+      <div class="modal-header">
+        <div class="icon">💧</div>
+        <h3>Subscribe to Plan</h3>
+        <p style="color:var(--gray-500);font-size:0.9rem;">Fill in your details to get started</p>
+      </div>
+      <div class="modal-plan-details">
+        <div class="detail">
+          <div class="val" id="modal-plan">—</div>
+          <div class="key">Plan</div>
+        </div>
+        <div class="detail">
+          <div class="val" id="modal-cans">—</div>
+          <div class="key">Quantity</div>
+        </div>
+        <div class="detail">
+          <div class="val" id="modal-price">—</div>
+          <div class="key">Price</div>
+        </div>
+      </div>
+      <form id="orderForm" onsubmit="handleOrderForm(event)">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" name="name" placeholder="Your full name" required />
+        </div>
+        <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="form-group">
+            <label>Phone *</label>
+            <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="your@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Delivery Address *</label>
+          <textarea name="address" rows="2" placeholder="Full address with pincode" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-full" style="width:100%;justify-content:center;">Confirm
+          Subscription 💧</button>
+        <button type="button" class="btn btn-whatsapp w-full" style="width:100%;justify-content:center;margin-top:10px;"
+          onclick="orderViaWhatsApp(document.getElementById('modal-plan').textContent, document.getElementById('modal-cans').textContent, document.getElementById('modal-price').textContent)">Order
+          via WhatsApp 📱</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

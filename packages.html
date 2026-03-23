@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Packages – Sri Sai Water Supply</title>
+    <meta name="description"
+        content="View Sri Sai's monthly water subscription packages. Normal and cold water plans available at 10, 20, or 30 cans per month." />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <style>
+        .tab-panel {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .tab-panel.visible {
+            opacity: 1;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 14px 20px;
+            border: 1px solid var(--gray-200);
+            font-size: 0.9rem;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--gray-50);
+        }
+
+        .comparison-table td:first-child {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .tick {
+            color: var(--success);
+            font-size: 1.1rem;
+        }
+
+        .cross {
+            color: #ef4444;
+            font-size: 1.1rem;
+        }
+
+        .addon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .addon-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .addon-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .addon-icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .addon-card h4 {
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .addon-card p {
+            font-size: 0.82rem;
+        }
+
+        .faq-list {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item.open {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .faq-q {
+            padding: 18px 24px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--white);
+            color: var(--gray-900);
+            transition: var(--transition);
+        }
+
+        .faq-q:hover {
+            background: var(--gray-50);
+        }
+
+        .faq-q .arrow {
+            transition: transform 0.3s ease;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .faq-item.open .faq-q .arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-a {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .faq-item.open .faq-a {
+            max-height: 200px;
+            padding: 0 24px 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">💧</div>
+                <div class="logo-text">
+                    <span class="logo-name">Sri Sai</span>
+                    <span class="logo-tagline">Pure Water. Pure Life.</span>
+                </div>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="packages.html" class="active">Packages</a>
+                <a href="events.html">Events</a>
+                <a href="team.html">Our Team</a>
+                <a href="contact.html">Contact</a>
+                <a href="packages.html" class="nav-cta">Order Now</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="packages-hero">
+        <div class="container" style="position:relative;">
+            <div class="section-header" style="margin-bottom:0;">
+                <div class="badge"
+                    style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.3);">💧
+                    Subscription Plans</div>
+                <h1>Monthly Water Packages</h1>
+                <p>Choose the perfect plan for your home or office. Cancel anytime, no hidden fees.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGES SECTION -->
+    <section class="section">
+        <div class="container">
+
+            <!-- TABS -->
+            <div class="package-tabs reveal">
+                <button class="tab-btn" data-tab="normal-panel">
+                    💧 Normal Water
+                </button>
+                <button class="tab-btn" data-tab="cold-panel">
+                    ❄️ Cold Water
+                </button>
+            </div>
+
+            <!-- NORMAL WATER PANEL -->
+            <div class="tab-panel" id="normal-panel">
+                <!-- 10 Cans -->
+                <div class="package-card reveal">
+                    <span class="package-icon">💧</span>
+                    <h3>Starter Plan</h3>
+                    <p class="package-desc">Perfect for small families or individuals</p>
+                    <div class="package-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">250</span>
+                        <div class="price-period">/month</div>
+                        <span class="price-cans">🪣 10 cans/month</span>
+                    </div>
+                    <ul class="package-features">
+                        <li><span class="check">✅</span> 10 × 20L cans per month</li>
+                        <li><span class="check">✅</span> Weekly delivery (2–3 cans/visit)</li>
+                        <li><span class="check">✅</span> Normal mineral water</li>
+                        <li><span class="check">✅</span> Free can replacement</li>
+                        <li><span class="check">✅</span> WhatsApp order changes</li>
+                        <li><span class="check">✅</span> Cancel anytime</li>
+                    </ul>
+                    <button class="btn btn-outline w-full" style="width:100%;justify-content:center;"
+                        onclick="openOrderModal('Normal Starter Plan', '250', '10')">Subscribe Now</button>
+                    <button class="btn btn-whatsapp w-full" style="width:100%;justify-content:center;margin-top:10px;"
+                        onclick="orderViaWhatsApp('Normal Starter (10 cans)', '10 cans/month', '250')">📱 WhatsApp
+                        Order</button>
+                </div>
+
+                <!-- 20 Cans -->
+                <div class="package-card popular reveal">
+                    <div class="popular-badge">⭐ Most Popular</div>
+                    <span class="package-icon">💧</span>
+                    <h3>Family Plan</h3>
+                    <p class="package-desc">Best for medium families and shared homes</p>
+                    <div class="package-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">450</span>
+                        <div class="price-period">/month</div>
+                        <span class="price-cans">🪣 20 cans/month</span>
+                    </div>
+                    <ul class="package-features">
+                        <li><span class="check">✅</span> 20 × 20L cans per month</li>
+                        <li><span class="check">✅</span> Twice weekly delivery</li>
+                        <li><span class="check">✅</span> Normal mineral water</li>
+                        <li><span class="check">✅</span> Free can replacement</li>
+                        <li><span class="check">✅</span> Priority WhatsApp support</li>
+                        <li><span class="check">✅</span> Cancel anytime</li>
+                    </ul>
+                    <button class="btn btn-primary w-full" style="width:100%;justify-content:center;"
+                        onclick="openOrderModal('Normal Family Plan', '450', '20')">Subscribe Now</button>
+                    <button class="btn btn-whatsapp w-full" style="width:100%;justify-content:center;margin-top:10px;"
+                        onclick="orderViaWhatsApp('Normal Family (20 cans)', '20 cans/month', '450')">📱 WhatsApp
+                        Order</button>
+                </div>
+
+                <!-- 30 Cans -->
+                <div class="package-card reveal">
+                    <span class="package-icon">💧</span>
+                    <h3>Office Plan</h3>
+                    <p class="package-desc">Ideal for offices and large households</p>
+                    <div class="package-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">600</span>
+                        <div class="price-period">/month</div>
+                        <span class="price-cans">🪣 30 cans/month</span>
+                    </div>
+                    <ul class="package-features">
+                        <li><span class="check">✅</span> 30 × 20L cans per month</li>
+                        <li><span class="check">✅</span> Thrice weekly delivery</li>
+                        <li><span class="check">✅</span> Normal mineral water</li>
+                        <li><span class="check">✅</span> Free can replacement</li>
+                        <li><span class="check">✅</span> Dedicated account manager</li>
+                        <li><span class="check">✅</span> Cancel anytime</li>
+                    </ul>
+                    <button class="btn btn-outline w-full" style="width:100%;justify-content:center;"
+                        onclick="openOrderModal('Normal Office Plan', '600', '30')">Subscribe Now</button>
+                    <button class="btn btn-whatsapp w-full" style="width:100%;justify-content:center;margin-top:10px;"
+                        onclick="orderViaWhatsApp('Normal Office (30 cans)', '30 cans/month', '600')">📱 WhatsApp
+                        Order</button>
+                </div>
+            </div>
+
+            <!-- COLD WATER PANEL -->
+            <div class="tab-panel" id="cold-panel">
+                <!-- 10 Cans Cold -->
+                <div class="package-card reveal">
+                    <span class="package-icon">❄️</span>
+                    <h3>Cold Starter</h3>
+                    <p class="package-desc">Chilled water for individuals & small use</p>
+                    <div class="package-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">350</span>
+                        <div class="price-period">/month</div>
+                        <span class="price-cans">🧊 10 cans/month</span>
+                    </div>
+                    <ul class="package-features">
+                        <li><span class="check">✅</span> 10 × 20L chilled cans/month</li>
+                        <li><span class="check">✅</span> Pre-chilled at 4–8°C</li>
+                        <li><span class="check">✅</span> Weekly delivery</li>
+                        <li><span class="check">✅</span> Insulated can packaging</li>
+                        <li><span class="check">✅</span> Free can replacement</li>
+                        <li><span class="check">✅</span> Cancel anytime</li>
+                    </ul>
+                    <button class="btn btn-outline w-full" style="width:100%;justify-content:center;"
+                        onclick="openOrderModal('Cold Starter Plan', '350', '10')">Subscribe Now</button>
+                    <button class="btn btn-whatsapp w-full" style="width:100%;justify-content:center;margin-top:10px;"
+                        onclick="orderViaWhatsApp('Cold Starter (10 cans)', '10 cans/month', '350')">📱 WhatsApp
+                        Order</button>
+                </div>
+
+                <!-- 20 Cans Cold -->
+                <div class="package-card popular reveal">
+                    <div class="popular-badge">⭐ Most Popular</div>
+                    <span class="package-icon">❄️</span>
+                    <h3>Cold Family</h3>
+                    <p class="package-desc">Best-selling chilled water plan for families</p>
+                    <div class="package-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">650</span>
+                        <div class="price-period">/month</div>
+                        <span class="price-cans">🧊 20 cans/month</span>
+                    </div>
+                    <ul class="package-features">
+                        <li><span class="check">✅</span> 20 × 20L chilled cans/month</li>
+                        <li><span class="check">✅</span> Pre-chilled at 4–8°C</li>
+                        <li><span class="check">✅</span> Twice weekly delivery</li>
+                        <li><span class="check">✅</span> Insulated can packaging</li>
+                        <li><span class="check">✅</span> Priority support</li>
+                        <li><span class="check">✅</span> Cancel anytime</li>
+                    </ul>
+                    <button class="btn btn-primary w-full" style="width:100%;justify-content:center;"
+                        onclick="openOrderModal('Cold Family Plan', '650', '20')">Subscribe Now</button>
+                    <button class="btn btn-whatsapp w-full" style="width:100%;justify-content:center;margin-top:10px;"
+                        onclick="orderViaWhatsApp('Cold Family (20 cans)', '20 cans/month', '650')">📱 WhatsApp
+                        Order</button>
+                </div>
+
+                <!-- 30 Cans Cold -->
+                <div class="package-card reveal">
+                    <span class="package-icon">❄️</span>
+                    <h3>Cold Office</h3>
+                    <p class="package-desc">Bulk chilled water for offices & large teams</p>
+                    <div class="package-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">900</span>
+                        <div class="price-period">/month</div>
+                        <span class="price-cans">🧊 30 cans/month</span>
+                    </div>
+                    <ul class="package-features">
+                        <li><span class="check">✅</span> 30 × 20L chilled cans/month</li>
+                        <li><span class="check">✅</span> Pre-chilled at 4–8°C</li>
+                        <li><span class="check">✅</span> Thrice weekly delivery</li>
+                        <li><span class="check">✅</span> Insulated can packaging</li>
+                        <li><span class="check">✅</span> Dedicated account manager</li>
+                        <li><span class="check">✅</span> Cancel anytime</li>
+                    </ul>
+                    <button class="btn btn-outline w-full" style="width:100%;justify-content:center;"
+                        onclick="openOrderModal('Cold Office Plan', '900', '30')">Subscribe Now</button>
+                    <button class="btn btn-whatsapp w-full" style="width:100%;justify-content:center;margin-top:10px;"
+                        onclick="orderViaWhatsApp('Cold Office (30 cans)', '30 cans/month', '900')">📱 WhatsApp
+                        Order</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section class="section bg-gray">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Compare Plans</div>
+                <h2>Normal vs Cold Water</h2>
+                <p>Find out which water type is right for you.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="reveal" style="overflow-x:auto;">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>💧 Normal Water</th>
+                            <th>❄️ Cold Water</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Water Temperature</td>
+                            <td>Room Temp</td>
+                            <td>4–8°C Chilled</td>
+                        </tr>
+                        <tr>
+                            <td>Purification</td>
+                            <td>RO + UV + Minerals</td>
+                            <td>RO + UV + Minerals</td>
+                        </tr>
+                        <tr>
+                            <td>10 Cans/Month</td>
+                            <td>₹250</td>
+                            <td>₹350</td>
+                        </tr>
+                        <tr>
+                            <td>20 Cans/Month</td>
+                            <td>₹450</td>
+                            <td>₹650</td>
+                        </tr>
+                        <tr>
+                            <td>30 Cans/Month</td>
+                            <td>₹600</td>
+                            <td>₹900</td>
+                        </tr>
+                        <tr>
+                            <td>BIS Certified</td>
+                            <td><span class="tick">✅</span></td>
+                            <td><span class="tick">✅</span></td>
+                        </tr>
+                        <tr>
+                            <td>Free Can Replacement</td>
+                            <td><span class="tick">✅</span></td>
+                            <td><span class="tick">✅</span></td>
+                        </tr>
+                        <tr>
+                            <td>Insulated Packaging</td>
+                            <td><span class="cross">❌</span></td>
+                            <td><span class="tick">✅</span></td>
+                        </tr>
+                        <tr>
+                            <td>Best For</td>
+                            <td>Daily drinking, cooking</td>
+                            <td>Summer, events, office</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADD-ONS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">Add-Ons</div>
+                <h2>Enhance Your Plan</h2>
+                <p>Optional add-ons available with any subscription plan.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="addon-grid">
+                <div class="addon-card reveal">
+                    <div class="addon-icon">🔔</div>
+                    <h4>SMS Delivery Alerts</h4>
+                    <p>Get SMS notification 1 hour before delivery. Free with all plans.</p>
+                </div>
+                <div class="addon-card reveal">
+                    <div class="addon-icon">🏠</div>
+                    <h4>Indoor Placement</h4>
+                    <p>Delivery staff will place cans inside your home/office. Just ₹20/can extra.</p>
+                </div>
+                <div class="addon-card reveal">
+                    <div class="addon-icon">🔄</div>
+                    <h4>Empty Can Pickup</h4>
+                    <p>We'll collect empty cans during next delivery. Included in all plans.</p>
+                </div>
+                <div class="addon-card reveal">
+                    <div class="addon-icon">📅</div>
+                    <h4>Custom Schedule</h4>
+                    <p>Prefer specific days? Set a custom delivery schedule. Free service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section bg-gray">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="badge">FAQ</div>
+                <h2>Frequently Asked Questions</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="faq-list reveal">
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">How do I cancel my subscription? <span
+                            class="arrow">▼</span></div>
+                    <div class="faq-a">You can cancel anytime by sending a WhatsApp message or calling us. No penalties
+                        or charges for early cancellation.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">What if a can is damaged or leaking? <span
+                            class="arrow">▼</span></div>
+                    <div class="faq-a">We offer free replacement for any defective or damaged can. Simply WhatsApp us a
+                        photo and we'll replace it at the next delivery.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Can I switch between Normal and Cold water? <span
+                            class="arrow">▼</span></div>
+                    <div class="faq-a">Yes! You can switch between plan types any month with one week's notice. Price
+                        difference will be adjusted in the next billing.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">What payment methods do you accept? <span
+                            class="arrow">▼</span></div>
+                    <div class="faq-a">We accept GPay, PhonePe, Paytm, bank transfer, and cash. Monthly billing with
+                        payment at the start of each month.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Can I order extra cans outside my plan? <span
+                            class="arrow">▼</span></div>
+                    <div class="faq-a">Yes! Extra cans can be ordered anytime at ₹30/can for normal water and ₹45/can
+                        for cold water, delivered within 24 hours.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Ready to Hydrate? Start Today! 💧</h2>
+            <p>Choose your plan or talk to us directly. We'll set up your delivery in 24 hours.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn btn-white btn-lg">📞 Call Us</a>
+                <button class="btn btn-whatsapp btn-lg"
+                    onclick="openWhatsApp('Hello Sri Sai! I want to subscribe to a water plan. Please guide me.')">📱
+                    WhatsApp Us</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo">
+                        <div class="logo-icon">💧</div>
+                        <div class="logo-text"><span class="logo-name">Sri Sai</span><span class="logo-tagline">Pure
+                                Water. Pure Life.</span></div>
+                    </a>
+                    <p>Delivering fresh, hygienic 20-liter drinking water cans to homes, offices, and events across the
+                        city since 2011.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">📘</a><a href="#" title="Instagram">📷</a><a href="#"
+                            title="Twitter">🐦</a><a href="#" title="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">→ Home</a></li>
+                        <li><a href="packages.html">→ Monthly Packages</a></li>
+                        <li><a href="events.html">→ Events & Bulk</a></li>
+                        <li><a href="team.html">→ Our Team</a></li>
+                        <li><a href="contact.html">→ Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Plans</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">→ Normal – 10 Cans (₹250)</a></li>
+                        <li><a href="#">→ Normal – 20 Cans (₹450)</a></li>
+                        <li><a href="#">→ Normal – 30 Cans (₹600)</a></li>
+                        <li><a href="#">→ Cold – 10 Cans (₹350)</a></li>
+                        <li><a href="#">→ Cold – 20 Cans (₹650)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-contact">
+                        <li><span class="ficon">📞</span> +91 6300907288</li>
+                        <li><span class="ficon">✉️</span> srisaiwater@gmail.com</li>
+                        <li><span class="ficon">📍</span> Venugopal Nagar, Near RTC BusStand, Ananthapuram - 515001</li>
+                        <li><span class="ficon">🕐</span> Mon–Sat: 8am – 8pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Sri Saie Water Supply. All rights reserved.</p>
+                <p>Made with 💧 for clean water access.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ORDER MODAL -->
+    <div class="modal-overlay" id="orderModal" onclick="if(event.target===this)closeOrderModal()">
+        <div class="modal-box" style="position:relative;">
+            <button class="modal-close" onclick="closeOrderModal()"
+                style="position:absolute;top:16px;right:16px;width:36px;height:36px;background:var(--gray-100);border-radius:50%;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;font-size:1rem;">✕</button>
+            <div class="modal-header" style="text-align:center;margin-bottom:24px;">
+                <div style="font-size:3rem;margin-bottom:10px;">💧</div>
+                <h3>Subscribe to Plan</h3>
+                <p style="color:var(--gray-500);font-size:0.9rem;">Fill in your details to confirm</p>
+            </div>
+            <div class="modal-plan-details"
+                style="background:var(--gray-50);border-radius:var(--radius);padding:14px 20px;margin-bottom:22px;display:flex;gap:16px;">
+                <div style="flex:1;text-align:center;">
+                    <div style="font-weight:700;color:var(--primary)" id="modal-plan">—</div>
+                    <div style="font-size:0.75rem;color:var(--gray-500)">Plan</div>
+                </div>
+                <div style="flex:1;text-align:center;">
+                    <div style="font-weight:700;color:var(--primary)" id="modal-cans">—</div>
+                    <div style="font-size:0.75rem;color:var(--gray-500)">Quantity</div>
+                </div>
+                <div style="flex:1;text-align:center;">
+                    <div style="font-weight:700;color:var(--primary)" id="modal-price">—</div>
+                    <div style="font-size:0.75rem;color:var(--gray-500)">Price</div>
+                </div>
+            </div>
+            <form id="orderForm">
+                <div class="form-group"><label>Full Name *</label><input type="text" name="name"
+                        placeholder="Your full name" required /></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="form-group"><label>Phone *</label><input type="tel" name="phone"
+                            placeholder="+91 XXXXX XXXXX" required /></div>
+                    <div class="form-group"><label>Email</label><input type="email" name="email"
+                            placeholder="your@email.com" /></div>
+                </div>
+                <div class="form-group"><label>Delivery Address *</label><textarea name="address" rows="2"
+                        placeholder="Full address with pincode" required></textarea></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Confirm
+                    Subscription 💧</button>
+                <button type="button" class="btn btn-whatsapp"
+                    style="width:100%;justify-content:center;margin-top:10px;"
+                    onclick="orderViaWhatsApp(document.getElementById('modal-plan').textContent, document.getElementById('modal-cans').textContent, document.getElementById('modal-price').textContent)">Order
+                    via WhatsApp 📱</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Init tabs on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            initPackageTabs();
+
+            // FAQ
+            const orderForm = document.getElementById('orderForm');
+            if (orderForm) {
+                orderForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    showToast('💧', 'Order Placed!', 'Your subscription has been confirmed. We\'ll call you shortly!');
+                    e.target.reset();
+                    closeOrderModal();
+                });
+            }
+        });
+
+        function toggleFaq(el) {
+            const item = el.parentElement;
+            const opened = document.querySelector('.faq-item.open');
+            if (opened && opened !== item) opened.classList.remove('open');
+            item.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>
